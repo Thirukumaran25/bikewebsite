@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block body %}
+    {% for item in content1 %}
+        <h1 class=' text-4xl text-center p-6 font-bold'>Contact Us</h1>
+        <div class='flex p-8'>
+            <div class='w-1/2'>
+                <div class="max-w-md mx-auto bg-white p-6 rounded ">
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+
+                        <button type="submit" class="mt-4 bg-blue-600 text-white px-4 py-2 rounded">
+                            Send
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class='w-1/2'>
+                <img src="{{ item.image.url }}" alt="{{ item.title }}">
+                <div class="flex flex-col gap-4 font-semibold text-lg md:items-start">
+                    <div class="flex items-center gap-2">
+                    <i class="fas fa-map-marker-alt text-xl"></i>
+                    <span>Address:</span>
+                    </div>
+                    <address class="not-italic">
+                    <span>51, Rajaji Street,</span><br>
+                    <span>GST Road,</span><br>
+                    <span>Chengalpattu - 603104</span>
+                    </address>
+                    <div class="flex items-center gap-2">
+                    <i class="fas fa-globe text-xl"></i>
+                    <a class="hover:underline" href="https://www.driveRp.in">www.DriveRp.in</a>
+                    </div>
+                    <div class="flex items-center gap-2">
+                    <i class="fas fa-phone-alt text-xl"></i>
+                    <a class="hover:underline" href="tel:+919879999999">+91 98794654842</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+{% endblock %}

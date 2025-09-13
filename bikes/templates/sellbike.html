@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block body %}
+    {% for item in content1 %}
+        <div class="flex flex-col md:flex-row h-96" style="background-image: url('{{ item.image1.url }}');">
+            <div class="w-full lg:px-30 text-center  md:w-1/2 p-4">
+                <p class='text-3xl bg-neutral-100 shadow-lg shadow-neutral-500/50 mt-20 font-bold'>{{ item.para }}</p>
+            </div>
+            <div class="w-full md:w-1/2"></div>
+        </div>
+    {% endfor %}
+
+    {% for item in content2 %}
+        <div class="bg-cover bg-center my-10 mx-4 md:mx-10 text-center border-green-800 rounded-4xl p-4 md:p-10" style="background-image: url('{{ item.image.url }}');">
+            <h1 class="text-2xl md:text-3xl  font-bold">Sell Fast by Drive RP</h1>
+            <p class="mt-8 md:mt-20 font-bold text-white text-lg md:text-xl mb-4 md:mb-10">Enter your Details</p>
+            <div class="grid grid-cols-2 bg-white md:grid-cols-7 gap-2 md:gap-4 font-bold border py-2 mx-4 md:mx-20">
+                <p class="text-center py-2 md:py-3  md:border-r">Brand Name</p>
+                <p class="text-center py-2 md:py-3  md:border-r">Model</p>
+                <p class="text-center py-2 md:py-3  md:border-r">Variant</p>
+                <p class="text-center py-2 md:py-3  md:border-r">Year</p>
+                <p class="text-center py-2 md:py-3 md:border-r">KMs Driven</p>
+                <p class="text-center py-2 md:py-3  md:border-r">Owner</p>
+                <p class="text-center py-2 md:py-3">Get Price</p>
+            </div>
+            <p class="mt-8 md:mt-30 mb-4 md:mb-10 font-bold">Can't find what You're Looking For? Click Here</p>
+        </div>
+    {% endfor %}
+
+    <h1 class="text-3xl md:text-4xl text-center p-4 md:p-6 font-bold">How it Works</h1>
+    <div class="flex flex-col md:flex-row justify-center items-start">
+        {% for item in content3 %}
+            <div class="w-full md:w-1/3 p-4">
+                <div class="mb-4">
+                    <img src="{{ item.image.url }}" alt="{{ item.title }}" class="w-full h-auto">
+                </div>
+                <h1 class="font-bold text-center">{{ item.title }}</h1>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

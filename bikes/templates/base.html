@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:ital,wght@0,200..800;1,200..800&family=Dancing+Script:wght@400..700&family=Great+Vibes&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Noto+Serif+Todhri&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Quicksand:wght@300..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <title>DriveRP</title>
+    <style>
+        body{
+            font-family: "Roboto", sans-serif;
+            }
+        .font-drive {
+            font-family: "Pacifico", cursive;
+            }
+    </style>
+</head>
+<body>
+  <nav class="flex flex-wrap items-center justify-around px-4 py-4 border-b border-gray-300 shadow-[0_4px_4px_-2px_rgba(0,0,0,0.25)]">
+    <div class="flex items-center space-x-2">
+      <span class="font-pacifico text-2xl sm:text-[28px] font-bold text-[#2a5a6f]" style="text-shadow: 3px 3px 0 #1a3a4f;">
+        Drive
+      </span>
+      <span class="font-pacifico text-2xl sm:text-[28px] font-bold text-[#1a1a7a]" style="text-shadow: 3px 3px 0 #2a2a4f;">
+        RP
+      </span>
+    </div>
+
+    <div class="lg:hidden">
+      <button id="menu-toggle" class="text-[#0a2a3a] text-2xl">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+
+    <div id="menu" class="hidden w-full lg:flex lg:items-center lg:w-auto">
+      <ul class="flex flex-col lg:flex-row items-start lg:items-center w-full lg:gap-10 space-y-4 lg:space-y-0 lg:space-x-8 text-[18px] font-sans font-normal mt-4 lg:mt-0">
+        <li><a href="{% url 'home' %}" class="text-[#1ca6a6] font-bold hover:text-[#148080]">Home</a></li>
+        <li><a href="{% url 'buy' %}" class="text-[#1ca6a6] font-bold hover:text-[#06303f]">Buy Bike</a></li>
+        <li><a href="{% url 'sell' %}" class="text-[#1ca6a6] font-bold hover:text-[#06303f]">Sell Bike</a></li>
+        <li><a href="{% url 'about' %}" class="text-[#1ca6a6] font-bold hover:text-[#06303f]">About Us</a></li>
+        <li><a href="{% url 'contact' %}" class="text-[#1ca6a6] font-bold hover:text-[#06303f]">Contact Us</a></li>
+        <li>
+          <a href="{% url 'login' %}" class="bg-[#21566a] text-white rounded-full px-6 py-2 hover:bg-[#1a4555] transition-colors w-full lg:w-auto">
+            Login
+          </a>
+        </li>
+        <li>
+          <button aria-label="Search" class="text-[#0a2a3a] hover:text-[#06303f] text-2xl">
+            <i class="fas fa-search"></i>
+          </button>
+        </li>
+    </ul>
+    </div>
+  </nav>
+
+
+  {% block body %}{% endblock %}
+
+
+  <footer class="bg-[#0a3a54] text-white mt-10">
+    <div class="max-w-7xl mx-auto px-6 py-8 flex flex-col gap-8 md:flex-row md:flex-wrap md:justify-between">
+      <div class="flex flex-col gap-4">
+        <h1 class="font-drive text-3xl md:text-4xl font-bold select-none">
+          <span class="text-white">Drive</span>
+          <span class="text-[#7de3e6]">RP</span>
+        </h1>
+        <div class="flex gap-4">
+          <a aria-label="WhatsApp" class="text-white text-2xl hover:text-[#25d366]" href="#"><i class="fab fa-whatsapp"></i></a>
+          <a aria-label="YouTube" class="text-white text-2xl hover:text-red-600" href="#"><i class="fab fa-youtube"></i></a>
+          <a aria-label="Instagram" class="text-white text-2xl" href="#">
+            <i class="fab fa-instagram" style="color: #f58529; background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af, #515bd4); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+          </a>
+          <a aria-label="Facebook" class="text-white text-2xl hover:text-blue-600" href="#"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2 font-semibold text-lg">
+        <a class="hover:underline" href="{%url 'home'%}">Home</a>
+        <a class="hover:underline" href="{%url 'about'%}">About Us</a>
+        <a class="hover:underline" href="{%url 'contact'%}">Contact Us</a>
+        <a class="hover:underline" href="{%url 'buy'%}">Buy Bike</a>
+        <a class="hover:underline" href="{%url 'sell'%}">Sell Bike</a>
+      </div>
+
+      <div class="flex flex-col gap-2 font-semibold text-lg">
+        <span>Electric Two-Wheelers</span>
+        <span>Motorcycles</span>
+        <span>Scooters</span>
+        <span>Mopeds</span>
+        <span>ATV</span>
+        <span>Bikes</span>
+      </div>
+
+      <div class="flex flex-col gap-4 font-semibold text-lg md:items-start">
+        <div class="flex items-center gap-2">
+          <i class="fas fa-map-marker-alt text-xl"></i>
+          <span>Address:</span>
+        </div>
+        <address class="not-italic">
+          <span>51, Rajaji Street,</span><br>
+          <span>GST Road,</span><br>
+          <span>Chengalpattu - 603104</span>
+        </address>
+        <div class="flex items-center gap-2">
+          <i class="fas fa-globe text-xl"></i>
+          <a class="hover:underline" href="https://www.driveRp.in">www.DriveRp.in</a>
+        </div>
+        <div class="flex items-center gap-2">
+          <i class="fas fa-phone-alt text-xl"></i>
+          <a class="hover:underline" href="tel:+919879999999">+91 98794654842</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('menu');
+    toggle.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>
